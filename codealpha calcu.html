@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Tech Calculator</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #d0f01d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .calculator-card {
+            background: #ee9b9b;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 360px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+        }
+
+        /* --- DISPLAY  --- */
+        #display {
+            background-color: #7f94c7;
+            color: #022331;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            height: 70px;
+            margin-bottom: 20px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 1.8rem;
+            text-align: right;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        /* --- GRID SYSTEM --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            outline: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* --- OPERATOR COLOR SCHEMES --- */
+        button.operator {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border-color: #bfdbfe;
+        }
+
+        button.operator:hover {
+            background-color: #dbeafe;
+        }
+
+        button.clear {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        button.clear:hover {
+            background-color: #fee2e2;
+        }
+
+        button.equal {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+            grid-column: span 2;
+        }
+
+        button.equal:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <p id="display">0</p>
+        
+        <div class="grid-container">
+            <button class="clear" onclick="clearDisplay()">AC</button>
+            <button class="clear" onclick="backspace()">C</button>
+            <button class="operator" onclick="appendOperator('/')">÷</button>
+            <button class="operator" onclick="appendOperator('*')">×</button>
+            
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('-')">−</button>
+            
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+            
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button onclick="appendNumber('.')">.</button>
+            
+            <button onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+            <button class="equal" onclick="calculateResult()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        let currentInput = '0';
+        let isResultDisplayed = false;
+
+        function updateScreen() {
+            display.textContent = currentInput;
+        }
+
+        function appendNumber(num) {
+            if (currentInput === '0' || isResultDisplayed) {
+                currentInput = num;
+                isResultDisplayed = false;
+            } else {
+                // Prevent duplicate decimals
+                if (num === '.' && currentInput.split(/[\+\-\*\/]/).pop().includes('.')) return;
+                currentInput += num;
+            }
+            updateScreen();
+        }
+
+        function appendOperator(op) {
+            if (isResultDisplayed) isResultDisplayed = false;
+            
+            const lastChar = currentInput.slice(-1);
+            // If user clicks a different operator, swap the operator out automatically
+            if (['+', '-', '*', '/'].includes(lastChar)) {
+                currentInput = currentInput.slice(0, -1) + op;
+            } else {
+                currentInput += op;
+            }
+            updateScreen();
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            updateScreen();
+        }
+
+        function backspace() {
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateScreen();
+        }
+
+        function calculateResult() {
+            try {
+                // Evaluates the math calculation safely
+                let result = Function('"use strict";return (' + currentInput + ')')();
+                
+                // Handle division by zero or empty values
+                if (result === Infinity || isNaN(result)) {
+                    currentInput = "Error";
+                } else {
+                    // Limit float decimal results safely to 4 places maximum
+                    currentInput = Number(result.toFixed(4)).toString();
+                }
+                isResultDisplayed = true;
+            } catch (error) {
+                currentInput = "Syntax Error";
+                isResultDisplayed = true;
+            }
+            updateScreen();
+        }
+
+        /* --- BONUS CRITERIA: KEYBOARD INTERCEPTOR --- */
+        document.addEventListener('keydown', (event) => {
+            const key = event.key;
+            if (!isNaN(key) || key === '.') {
+                appendNumber(key);
+            } else if (['+', '-', '*', '/'].includes(key)) {
+                appendOperator(key);
+            } else if (key === 'Enter' || key === '=') {
+                event.preventDefault();
+                calculateResult();
+            } else if (key === 'Backspace') {
+                backspace();
+            } else if (key === 'Escape') {
+                clearDisplay();
+            }
+        });
+    </script>
+</body>
+</html>
