@@ -3,234 +3,946 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Tech Calculator</title>
+    <title>Bezawit's Scientific Studio Workspace</title>
     <style>
-        
+        /* --- DYNAMIC SYSTEM VARIABLES --- */
+        :root {
+            --bg-gradient: radial-gradient(circle at center, #0a0f1d 0%, #03050a 100%);
+            --app-bg: #0f172a;
+            --app-border: rgba(217, 119, 6, 0.3);
+            --display-bg: #020617;
+            --display-border: rgba(251, 191, 36, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: #fbbf24;
+            --text-motto: #fbbf24;
+            --btn-bg: #1e293b;
+            --btn-hover: #334155;
+            --btn-text: #f1f5f9;
+            --btn-sci-bg: rgba(217, 119, 6, 0.1);
+            --btn-sci-text: #fbbf24;
+            --btn-sci-border: rgba(217, 119, 6, 0.2);
+            --btn-eval-bg: #d97706;
+            --btn-eval-text: #ffffff;
+            --btn-eval-hover: #fbbf24;
+            --btn-eval-hover-text: #020617;
+            --btn-eval-shadow: rgba(217, 119, 6, 0.4);
+            --tab-bg: #1e293b;
+            --tab-border: rgba(255, 255, 255, 0.05);
+            --tab-text: #94a3b8;
+            --tab-active-bg: rgba(217, 119, 6, 0.15);
+            --tab-active-border: #fbbf24;
+            --tab-active-text: #fbbf24;
+            --profile-halo: #fbbf24;
+            --glow-color: rgba(251, 191, 36, 0.2);
+            --font-display: -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* --- KIDS PLAY MODE OVERRIDES (Inspired by Image 8b45e8) --- */
+        body.kids-mode-active {
+            --bg-gradient: radial-gradient(circle, #e0f2fe 0%, #bae6fd 100%);
+            --app-bg: #f43f5e; /* Vibrant coral-rose */
+            --app-border: #fda4af;
+            --display-bg: #3b82f6; /* Bright playful blue */
+            --display-border: #93c5fd;
+            --text-primary: #ffffff;
+            --text-secondary: #fef08a; /* Soft bright yellow */
+            --text-motto: #ffffff;
+            --btn-bg: #ffffff;
+            --btn-hover: #f1f5f9;
+            --btn-text: #1e293b;
+            --btn-sci-bg: #ffe4e6;
+            --btn-sci-text: #e11d48;
+            --btn-sci-border: #fecdd3;
+            --btn-eval-bg: #2563eb;
+            --btn-eval-text: #ffffff;
+            --btn-eval-hover: #1d4ed8;
+            --btn-eval-hover-text: #ffffff;
+            --btn-eval-shadow: rgba(37, 99, 235, 0.4);
+            --tab-bg: rgba(255, 255, 255, 0.2);
+            --tab-border: rgba(255, 255, 255, 0.3);
+            --tab-text: #ffffff;
+            --tab-active-bg: #ffffff;
+            --tab-active-border: #fef08a;
+            --tab-active-text: #e11d48;
+            --profile-halo: #fef08a;
+            --glow-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- DEV MODE MODULE OVERRIDES (ICT Terminal) --- */
+        body.dev-mode-active {
+            --bg-gradient: radial-gradient(circle, #022c22 0%, #020617 100%);
+            --app-bg: #090d16;
+            --app-border: #10b981; /* Terminal Emerald */
+            --display-bg: #020617;
+            --display-border: #059669;
+            --text-primary: #10b981;
+            --text-secondary: #34d399;
+            --text-motto: #10b981;
+            --btn-bg: #111827;
+            --btn-hover: #064e3b;
+            --btn-text: #10b981;
+            --btn-sci-bg: rgba(16, 185, 129, 0.1);
+            --btn-sci-text: #34d399;
+            --btn-sci-border: rgba(16, 185, 129, 0.2);
+            --btn-eval-bg: #10b981;
+            --btn-eval-text: #022c22;
+            --btn-eval-hover: #34d399;
+            --btn-eval-hover-text: #022c22;
+            --btn-eval-shadow: rgba(16, 185, 129, 0.3);
+            --tab-bg: #111827;
+            --tab-border: rgba(16, 185, 129, 0.2);
+            --tab-text: #059669;
+            --tab-active-bg: rgba(16, 185, 129, 0.15);
+            --tab-active-border: #10b981;
+            --tab-active-text: #10b981;
+            --profile-halo: #10b981;
+            --glow-color: rgba(16, 185, 129, 0.2);
+            --font-display: 'Courier New', Courier, monospace;
+        }
+
+        /* --- SCIENCE MODE OVERRIDES (Bio-Compound Purple) --- */
+        body.science-mode-active {
+            --bg-gradient: radial-gradient(circle, #1e1b4b 0%, #030712 100%);
+            --app-bg: #1e1b4b;
+            --app-border: #818cf8;
+            --display-bg: #090514;
+            --display-border: #6366f1;
+            --text-primary: #e0e7ff;
+            --text-secondary: #a5b4fc;
+            --text-motto: #818cf8;
+            --btn-bg: #312e81;
+            --btn-hover: #4338ca;
+            --btn-text: #e0e7ff;
+            --btn-sci-bg: rgba(129, 140, 248, 0.1);
+            --btn-sci-text: #a5b4fc;
+            --btn-sci-border: rgba(129, 140, 248, 0.2);
+            --btn-eval-bg: #6366f1;
+            --btn-eval-text: #ffffff;
+            --btn-eval-hover: #818cf8;
+            --btn-eval-hover-text: #1e1b4b;
+            --btn-eval-shadow: rgba(99, 102, 241, 0.4);
+            --tab-bg: #312e81;
+            --tab-border: rgba(129, 140, 248, 0.2);
+            --tab-text: #a5b4fc;
+            --tab-active-bg: rgba(129, 140, 248, 0.15);
+            --tab-active-border: #818cf8;
+            --tab-active-text: #818cf8;
+            --profile-halo: #818cf8;
+            --glow-color: rgba(99, 102, 241, 0.3);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
         }
 
         body {
-            background-color: #d0f01d;
+            background: var(--bg-gradient);
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
             padding: 20px;
+            overflow-x: hidden;
         }
 
-        .calculator-card {
-            background: #ee9b9b;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
+        /* --- CONTAINER ARCHITECTURE --- */
+        .app-shell {
             width: 100%;
-            max-width: 360px;
-            padding: 24px;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+            max-width: 480px;
+            background: var(--app-bg);
+            border: 2px solid var(--app-border);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8),
+                        0 0 50px var(--glow-color);
+            position: relative;
         }
 
-        /* --- DISPLAY  --- */
-        #display {
-            background-color: #7f94c7;
-            color: #022331;
-            border: none;
-            border-radius: 8px;
-            width: 100%;
-            height: 70px;
-            margin-bottom: 20px;
-            padding: 15px;
-            font-family: monospace;
-            font-size: 1.8rem;
-            text-align: right;
+        /* Mode Indicator Watermarks */
+        .system-banner {
             display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            font-weight: 800;
+            padding: 0 4px;
+        }
+
+        /* --- LIQUID GLASS DISPLAY CONSOLE --- */
+        .screen-console {
+            background: var(--display-bg);
+            border: 1px solid var(--display-border);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+            min-height: 165px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 4px 24px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Conceptual Grid Background lines overlay */
+        .screen-console::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 15px 15px;
+            pointer-events: none;
+        }
+
+        /* --- PORTRAIT BANNER LAYOUT --- */
+        .banner-row {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: flex-end;
-            overflow-x: auto;
+            gap: 15px;
+            z-index: 2;
+            margin-bottom: 10px;
+        }
+
+        .motto-box {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .motto-text {
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: var(--text-motto);
+            letter-spacing: 0.8px;
+            line-height: 1.3;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--glow-color);
+        }
+
+        .motto-sub {
+            font-size: 0.65rem;
+            color: var(--text-primary);
+            opacity: 0.6;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* Glowing circular profile ring */
+        .profile-halo {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 2px solid var(--profile-halo);
+            padding: 2px;
+            box-shadow: 0 0 15px var(--glow-color);
+            background: rgba(0,0,0,0.4);
+            flex-shrink: 0;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Script overlay text block */
+        .signature-overlay {
+            position: absolute;
+            bottom: -8px;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.55rem;
+            color: var(--text-secondary);
+            font-weight: 700;
+            border: 1px solid var(--display-border);
             white-space: nowrap;
         }
 
-        /* --- GRID SYSTEM --- */
-        .grid-container {
+        /* --- MATH NUMERIC CHANNELS --- */
+        .numeric-display {
+            text-align: right;
+            z-index: 2;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+
+        .input-line {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-family: var(--font-display);
+            min-height: 24px;
+            margin-bottom: 4px;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+        }
+
+        .output-line {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-family: var(--font-display);
+            text-shadow: 0 0 15px var(--glow-color);
+            line-height: 1.1;
+        }
+
+        /* --- THE CONTROL KEYPAD GRID --- */
+        .keypad-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 12px;
+            margin-bottom: 24px;
         }
 
-        button {
-            background-color: #f1f5f9;
-            color: #0f172a;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 16px;
-            font-size: 1.2rem;
-            font-weight: 600;
+        .keypad-btn {
+            height: 58px;
+            background: var(--btn-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--btn-text);
+            border-radius: 14px;
+            font-size: 1.25rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.15s ease;
-            outline: none;
             display: flex;
             justify-content: center;
             align-items: center;
+            transition: all 0.15s ease;
+            user-select: none;
         }
 
-        button:hover {
-            background-color: #e2e8f0;
-            transform: translateY(-1px);
+        .keypad-btn:hover {
+            background: var(--btn-hover);
+            transform: translateY(-2px);
         }
 
-        button:active {
+        .keypad-btn:active {
             transform: translateY(1px);
         }
 
-        /* --- OPERATOR COLOR SCHEMES --- */
-        button.operator {
-            background-color: #eff6ff;
-            color: #2563eb;
-            border-color: #bfdbfe;
+        /* Scientific Modifier Buttons */
+        .keypad-btn.sci-key {
+            background: var(--btn-sci-bg);
+            color: var(--btn-sci-text);
+            border: 1px solid var(--btn-sci-border);
+            font-size: 1rem;
         }
 
-        button.operator:hover {
-            background-color: #dbeafe;
+        .keypad-btn.sci-key:hover {
+            background: var(--btn-sci-text);
+            color: var(--btn-bg);
         }
 
-        button.clear {
-            background-color: #fef2f2;
-            color: #dc2626;
-            border-color: #fecaca;
-        }
-
-        button.clear:hover {
-            background-color: #fee2e2;
-        }
-
-        button.equal {
-            background-color: #2563eb;
-            color: #ffffff;
-            border-color: #2563eb;
+        /* Dual-span master action keys */
+        .keypad-btn.double-span {
             grid-column: span 2;
         }
 
-        button.equal:hover {
-            background-color: #1d4ed8;
+        /* Equal evaluation core key */
+        .keypad-btn.eval-key {
+            background: var(--btn-eval-bg);
+            color: var(--btn-eval-text);
+            font-size: 1.5rem;
+            box-shadow: 0 4px 14px var(--btn-eval-shadow);
+        }
+
+        .keypad-btn.eval-key:hover {
+            background: var(--btn-eval-hover);
+            color: var(--btn-eval-hover-text);
+            box-shadow: 0 6px 20px var(--btn-eval-shadow);
+        }
+
+        /* --- MODE TABS SYSTEM --- */
+        .tabs-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tab-btn {
+            background: var(--tab-bg);
+            border: 1px solid var(--tab-border);
+            color: var(--tab-text);
+            border-radius: 12px;
+            padding: 10px 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--btn-hover);
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active-tab {
+            background: var(--tab-active-bg);
+            border: 1px solid var(--tab-active-border);
+            color: var(--tab-active-text);
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+
+        /* --- DYNAMIC SLIDEOUT DRAWERS --- */
+        .drawer-overlay {
+            display: none;
+            position: absolute;
+            top: 28px;
+            left: 28px;
+            right: 28px;
+            bottom: 28px;
+            background: rgba(15, 23, 42, 0.98);
+            border: 2px solid var(--app-border);
+            border-radius: 24px;
+            z-index: 100;
+            padding: 24px;
+            flex-direction: column;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .drawer-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+        }
+
+        .close-drawer {
+            background: transparent;
+            border: none;
+            color: #ef4444;
+            font-size: 1.5rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Formula Card list styles for Science Mode */
+        .formula-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .formula-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--text-secondary);
+            transform: translateX(3px);
+        }
+
+        .formula-card h4 {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .formula-card p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Quiz style module */
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .quiz-btn {
+            width: 100%;
+            background: #1e293b;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .quiz-btn:hover {
+            background: #d97706;
+        }
+
+        /* History items layout */
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- FLOATING EMOJI CONFETTI ENGINES --- */
+        .confetti-piece {
+            position: absolute;
+            font-size: 1.5rem;
+            z-index: 10;
+            pointer-events: none;
+            animation: floatUp 1.2s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(40px) scale(0.5); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: translateY(-80px) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
         }
     </style>
 </head>
 <body>
 
-    <div class="calculator-card">
-        <p id="display">0</p>
-        
-        <div class="grid-container">
-            <button class="clear" onclick="clearDisplay()">AC</button>
-            <button class="clear" onclick="backspace()">C</button>
-            <button class="operator" onclick="appendOperator('/')">÷</button>
-            <button class="operator" onclick="appendOperator('*')">×</button>
-            
-            <button onclick="appendNumber('7')">7</button>
-            <button onclick="appendNumber('8')">8</button>
-            <button onclick="appendNumber('9')">9</button>
-            <button class="operator" onclick="appendOperator('-')">−</button>
-            
-            <button onclick="appendNumber('4')">4</button>
-            <button onclick="appendNumber('5')">5</button>
-            <button onclick="appendNumber('6')">6</button>
-            <button class="operator" onclick="appendOperator('+')">+</button>
-            
-            <button onclick="appendNumber('1')">1</button>
-            <button onclick="appendNumber('2')">2</button>
-            <button onclick="appendNumber('3')">3</button>
-            <button onclick="appendNumber('.')">.</button>
-            
-            <button onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
-            <button class="equal" onclick="calculateResult()">=</button>
+    <div class="app-shell" id="app-wrapper">
+        <!-- Mode Information Banner -->
+        <div class="system-banner">
+            <span id="current-mode-tag">RAD / SCI MODE</span>
+            <span>ENG ENGINE V3.0</span>
+        </div>
+
+        <!-- Glass Display Console Section -->
+        <div class="screen-console" id="display-container">
+            <!-- Dynamic Portfolio Banner -->
+            <div class="banner-row">
+                <div class="motto-box">
+                    <span class="motto-text">Building Solutions Creating Impact</span>
+                    <span class="motto-sub">ICT Club Leader Build</span>
+                </div>
+                <!-- Profile Picture inside Glowing Ring -->
+                <div class="profile-halo">
+                    <img src="profile.png" alt="Bezawit" class="profile-image" onerror="this.src='https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=150&q=80'">
+                    <span class="signature-overlay">Bezawit K.</span>
+                </div>
+            </div>
+
+            <!-- Math Input and Outputs -->
+            <div class="numeric-display">
+                <div class="input-line" id="input-line"></div>
+                <div class="output-line" id="output-line">0</div>
+            </div>
+        </div>
+
+        <!-- Core Keypad Matrix -->
+        <div class="keypad-grid" id="main-keypad">
+            <!-- Scientific Operations Row -->
+            <button class="keypad-btn sci-key" onclick="pressSci('sin')">sin</button>
+            <button class="keypad-btn sci-key" onclick="pressSci('cos')">cos</button>
+            <button class="keypad-btn sci-key" onclick="pressSci('sqrt')">√</button>
+            <button class="keypad-btn sci-key" onclick="pressSci('pow')">xʸ</button>
+
+            <!-- Operational Row -->
+            <button class="keypad-btn sci-key" onclick="clearAll()">AC</button>
+            <button class="keypad-btn sci-key" onclick="clearCurrent()">C</button>
+            <button class="keypad-btn sci-key" onclick="pressOp('/')">÷</button>
+            <button class="keypad-btn sci-key" onclick="pressOp('*')">×</button>
+
+            <!-- Numbers -->
+            <button class="keypad-btn" onclick="pressNum('7')">7</button>
+            <button class="keypad-btn" onclick="pressNum('8')">8</button>
+            <button class="keypad-btn" onclick="pressNum('9')">9</button>
+            <button class="keypad-btn sci-key" onclick="pressOp('-')">−</button>
+
+            <button class="keypad-btn" onclick="pressNum('4')">4</button>
+            <button class="keypad-btn" onclick="pressNum('5')">5</button>
+            <button class="keypad-btn" onclick="pressNum('6')">6</button>
+            <button class="keypad-btn sci-key" onclick="pressOp('+')">+</button>
+
+            <button class="keypad-btn" onclick="pressNum('1')">1</button>
+            <button class="keypad-btn" onclick="pressNum('2')">2</button>
+            <button class="keypad-btn" onclick="pressNum('3')">3</button>
+            <button class="keypad-btn sci-key" onclick="deleteLast()">⌫</button>
+
+            <button class="keypad-btn double-span" onclick="pressNum('0')">0</button>
+            <button class="keypad-btn" onclick="pressNum('.')">.</button>
+            <button class="keypad-btn eval-key" onclick="evaluateMathExpr()">=</button>
+        </div>
+
+        <!-- Interactive Grid System containing 6 Custom Modes -->
+        <div class="tabs-container">
+            <button class="tab-btn active-tab" id="sci-tab" onclick="switchMode('sci')">Scientific</button>
+            <button class="tab-btn" id="history-tab" onclick="switchMode('history')">History</button>
+            <button class="tab-btn" id="learn-tab" onclick="switchMode('learn')">Learn</button>
+            <button class="tab-btn" id="science-tab" onclick="switchMode('science')">Science Fair</button>
+            <button class="tab-btn" id="dev-tab" onclick="switchMode('dev')">Dev Mode</button>
+            <button class="tab-btn" id="kids-tab" onclick="switchMode('kids')">Kids Mode</button>
+        </div>
+
+        <!-- Dynamic Overlay Drawers -->
+        <div class="drawer-overlay" id="history-drawer">
+            <div class="drawer-header">
+                <span class="drawer-title">History Logs 📜</span>
+                <button class="close-drawer" onclick="closeAllDrawers()">×</button>
+            </div>
+            <div class="drawer-body" id="history-list">
+                <p style="opacity: 0.6; text-align: center; margin-top: 40px;">No calculations found.</p>
+            </div>
+        </div>
+
+        <div class="drawer-overlay" id="learn-drawer">
+            <div class="drawer-header">
+                <span class="drawer-title">Learn Math Module 🧠</span>
+                <button class="close-drawer" onclick="closeAllDrawers()">×</button>
+            </div>
+            <div class="drawer-body">
+                <div class="quiz-card">
+                    <p style="font-weight: bold; margin-bottom: 10px;" id="quiz-question">Solve: 5 + 3 * 2</p>
+                    <button class="quiz-btn" onclick="checkAnswer(16, false)">A) 16</button>
+                    <button class="quiz-btn" onclick="checkAnswer(11, true)">B) 11 (Correct Order of Operations!)</button>
+                    <button class="quiz-btn" onclick="checkAnswer(13, false)">C) 13</button>
+                </div>
+                <div class="quiz-card">
+                    <p style="font-weight: bold; margin-bottom: 10px;">Why Order of Operations matters?</p>
+                    <p style="font-size: 0.8rem; opacity: 0.8;">Always evaluate Multiplication and Division BEFORE Addition and Subtraction. Memory Tool: PEMDAS!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW Science Fair Formula Assistant Drawer Module -->
+        <div class="drawer-overlay" id="science-drawer">
+            <div class="drawer-header">
+                <span class="drawer-title">Science Fair Formulas 🌿</span>
+                <button class="close-drawer" onclick="closeAllDrawers()">×</button>
+            </div>
+            <div class="drawer-body">
+                <div class="formula-card" onclick="loadFormula('35 * 4.2 / 10')">
+                    <h4>Bioplastic Liquid Compound Balance</h4>
+                    <p>Calculates the optimal organic resource ratio (starch, glycerol, water) for biodegradable film synthesis.</p>
+                    <strong style="font-size: 0.8rem; color: var(--text-secondary);">Template: 35 * 4.2 / 10</strong>
+                </div>
+                <div class="formula-card" onclick="loadFormula('12.5 * 9.8')">
+                    <h4>Force (Physics Fair mechanics)</h4>
+                    <p>Formula: F = m * a. Calculates force when mass is 12.5kg and gravity is 9.8 m/s².</p>
+                    <strong style="font-size: 0.8rem; color: var(--text-secondary);">Template: 12.5 * 9.8</strong>
+                </div>
+                <div class="formula-card" onclick="loadFormula('2.5 * 10^3')">
+                    <h4>Chemical Concentration Ratio</h4>
+                    <p>Computes volumetric density mixtures used during material composition experiments.</p>
+                    <strong style="font-size: 0.8rem; color: var(--text-secondary);">Template: 2.5 * 1000</strong>
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
-        const display = document.getElementById('display');
-        let currentInput = '0';
-        let isResultDisplayed = false;
+        const inputLine = document.getElementById('input-line');
+        const outputLine = document.getElementById('output-line');
+        const currentModeTag = document.getElementById('current-mode-tag');
+        const displayContainer = document.getElementById('display-container');
+        const body = document.body;
 
-        function updateScreen() {
-            display.textContent = currentInput;
-        }
+        let inputString = "";
+        let isEvaluated = false;
+        let historyArray = [];
+        let activeMode = "sci";
 
-        function appendNumber(num) {
-            if (currentInput === '0' || isResultDisplayed) {
-                currentInput = num;
-                isResultDisplayed = false;
-            } else {
-                // Prevent duplicate decimals
-                if (num === '.' && currentInput.split(/[\+\-\*\/]/).pop().includes('.')) return;
-                currentInput += num;
-            }
-            updateScreen();
-        }
-
-        function appendOperator(op) {
-            if (isResultDisplayed) isResultDisplayed = false;
-            
-            const lastChar = currentInput.slice(-1);
-            // If user clicks a different operator, swap the operator out automatically
-            if (['+', '-', '*', '/'].includes(lastChar)) {
-                currentInput = currentInput.slice(0, -1) + op;
-            } else {
-                currentInput += op;
-            }
-            updateScreen();
-        }
-
-        function clearDisplay() {
-            currentInput = '0';
-            updateScreen();
-        }
-
-        function backspace() {
-            if (currentInput.length > 1) {
-                currentInput = currentInput.slice(0, -1);
-            } else {
-                currentInput = '0';
-            }
-            updateScreen();
-        }
-
-        function calculateResult() {
+        // --- SYNTHESIZED SOUND EFFECTS ENGINE ---
+        function triggerAudioTap(frequency = 440, type = "sine") {
             try {
-                // Evaluates the math calculation safely
-                let result = Function('"use strict";return (' + currentInput + ')')();
-                
-                // Handle division by zero or empty values
-                if (result === Infinity || isNaN(result)) {
-                    currentInput = "Error";
-                } else {
-                    // Limit float decimal results safely to 4 places maximum
-                    currentInput = Number(result.toFixed(4)).toString();
+                // Pitch variation triggers for Kids Mode (high-pitched/playful) and Dev Mode (classic blips)
+                if (body.classList.contains('kids-mode-active')) {
+                    frequency = frequency * 1.5; // Pitch up!
+                } else if (body.classList.contains('dev-mode-active')) {
+                    type = "sawtooth"; // Retro synth
+                    frequency = frequency * 0.8;
                 }
-                isResultDisplayed = true;
-            } catch (error) {
-                currentInput = "Syntax Error";
-                isResultDisplayed = true;
+
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(frequency, ctx.currentTime);
+                
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.15);
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.start();
+                osc.stop(ctx.currentTime + 0.15);
+            } catch (e) {
+                console.log("Audio activation awaiting user gesture interaction.");
             }
-            updateScreen();
         }
 
-        /* --- BONUS CRITERIA: KEYBOARD INTERCEPTOR --- */
-        document.addEventListener('keydown', (event) => {
-            const key = event.key;
-            if (!isNaN(key) || key === '.') {
-                appendNumber(key);
-            } else if (['+', '-', '*', '/'].includes(key)) {
-                appendOperator(key);
-            } else if (key === 'Enter' || key === '=') {
-                event.preventDefault();
-                calculateResult();
-            } else if (key === 'Backspace') {
-                backspace();
-            } else if (key === 'Escape') {
-                clearDisplay();
+        // --- EMOJI CONFETTI BOUNCE GENERATOR (Outstanding UI element) ---
+        function spawnVisualConfetti() {
+            const emojis = ["🎉", "✨", "🎈", "🥇", "🧪", "🚀"];
+            for (let i = 0; i < 8; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-piece';
+                confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // Position randomly inside screen viewport borders
+                confetti.style.left = `${Math.random() * 80 + 10}%`;
+                confetti.style.bottom = '10px';
+                
+                // Add unique timing offsets for realism
+                confetti.style.animationDelay = `${Math.random() * 0.2}s`;
+                
+                displayContainer.appendChild(confetti);
+                
+                // Cleanup node immediately after animation cycle concludes
+                setTimeout(() => {
+                    confetti.remove();
+                }, 1200);
             }
+        }
+
+        // --- CALCULATION LOGIC MATRIX ---
+        function pressNum(num) {
+            triggerAudioTap(550, "triangle");
+            if (isEvaluated) {
+                inputString = (num === '.') ? "0." : num;
+                isEvaluated = false;
+            } else {
+                if (num === '.' && inputString.split(/[\+\-\*\/]/).pop().includes('.')) return;
+                inputString += num;
+            }
+            updateDisplay();
+        }
+
+        function pressOp(op) {
+            triggerAudioTap(480, "triangle");
+            if (inputString === "" && op === '-') {
+                inputString += op;
+                updateDisplay();
+                return;
+            }
+            if (inputString === "" || /[\+\-\*\/]$/.test(inputString)) return;
+            isEvaluated = false;
+            inputString += op;
+            updateDisplay();
+        }
+
+        function pressSci(func) {
+            triggerAudioTap(650, "sine");
+            if (inputString === "" && func !== 'sin' && func !== 'cos' && func !== 'sqrt') return;
+            try {
+                let numericValue = inputString === "" ? 0 : eval(inputString);
+                let outputValue = 0;
+                
+                if (func === 'sin') outputValue = Math.sin(numericValue);
+                else if (func === 'cos') outputValue = Math.cos(numericValue);
+                else if (func === 'sqrt') {
+                    if (numericValue < 0) throw "Error";
+                    outputValue = Math.sqrt(numericValue);
+                } else if (func === 'pow') {
+                    pressOp('*');
+                    return;
+                }
+
+                outputValue = Number(outputValue.toFixed(6));
+                outputLine.textContent = outputValue.toString();
+                inputLine.textContent = `${func}(${inputString})`;
+                
+                // Custom dev mode log tracing
+                if (body.classList.contains('dev-mode-active')) {
+                    console.log(`[SYS-DEV] Executing ${func} on value ${inputString} -> output: ${outputValue}`);
+                }
+
+                saveHistory(`${func}(${inputString})`, outputValue);
+                inputString = outputValue.toString();
+                isEvaluated = true;
+                
+                if (body.classList.contains('kids-mode-active') || body.classList.contains('science-mode-active')) {
+                    spawnVisualConfetti();
+                }
+            } catch(e) {
+                outputLine.textContent = "Error";
+            }
+        }
+
+        function clearAll() {
+            triggerAudioTap(350, "sine");
+            inputString = "";
+            inputLine.textContent = "";
+            outputLine.textContent = "0";
+            isEvaluated = false;
+        }
+
+        function clearCurrent() {
+            triggerAudioTap(380, "sine");
+            inputString = "";
+            inputLine.textContent = "";
+            outputLine.textContent = "0";
+        }
+
+        function deleteLast() {
+            triggerAudioTap(400, "triangle");
+            if (isEvaluated) return;
+            inputString = inputString.slice(0, -1);
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            inputLine.textContent = inputString;
+        }
+
+        function evaluateMathExpr() {
+            triggerAudioTap(750, "sine");
+            if (inputString === "" || /[\+\-\*\/]$/.test(inputString)) return;
+            try {
+                let rawValue = eval(inputString);
+                let roundedValue = Number(rawValue.toFixed(6));
+                
+                outputLine.textContent = roundedValue.toString();
+                inputLine.textContent = inputString;
+                
+                // Dev mode terminal debug output overlay
+                if (body.classList.contains('dev-mode-active')) {
+                    inputLine.textContent = `sys.compile("${inputString}");`;
+                    outputLine.textContent = `=> ${roundedValue}`;
+                }
+
+                saveHistory(inputString, roundedValue);
+                inputString = roundedValue.toString();
+                isEvaluated = true;
+
+                // Fire celebratory confetti on clean answers
+                spawnVisualConfetti();
+            } catch (error) {
+                outputLine.textContent = "Error";
+            }
+        }
+
+        // --- SCIENCE FAIR MODE LOADER ---
+        function loadFormula(formula) {
+            triggerAudioTap(720, "sine");
+            inputString = formula;
+            updateDisplay();
+            outputLine.textContent = "Ready";
+            closeAllDrawers();
+        }
+
+        // --- HISTORY SAVING SYSTEM ---
+        function saveHistory(expr, result) {
+            historyArray.unshift({ expr, result });
+            if (historyArray.length > 20) historyArray.pop();
+            renderHistoryUI();
+        }
+
+        function renderHistoryUI() {
+            const list = document.getElementById('history-list');
+            if (historyArray.length === 0) {
+                list.innerHTML = `<p style="opacity: 0.6; text-align: center; margin-top: 40px;">No calculations found.</p>`;
+                return;
+            }
+            list.innerHTML = historyArray.map(item => `
+                <div class="history-item">
+                    <span style="font-family: var(--font-display);">${item.expr} =</span>
+                    <strong style="color: var(--text-secondary); font-family: var(--font-display);">${item.result}</strong>
+                </div>
+            `).join('');
+        }
+
+        // --- ACTIVE MODE SWITCHER METHOD (Clean dynamic states handler) ---
+        function switchMode(mode) {
+            triggerAudioTap(600, "sine");
+            closeAllDrawers();
+            
+            // Remove active indicator styling classes
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active-tab'));
+            
+            // Revert body background system classes
+            body.classList.remove('kids-mode-active', 'dev-mode-active', 'science-mode-active');
+            
+            if (mode === 'sci') {
+                document.getElementById('sci-tab').classList.add('active-tab');
+                currentModeTag.textContent = "RAD / SCI MODE";
+            } else if (mode === 'history') {
+                document.getElementById('history-tab').classList.add('active-tab');
+                document.getElementById('history-drawer').style.display = 'flex';
+            } else if (mode === 'learn') {
+                document.getElementById('learn-tab').classList.add('active-tab');
+                document.getElementById('learn-drawer').style.display = 'flex';
+            } else if (mode === 'science') {
+                document.getElementById('science-tab').classList.add('active-tab');
+                body.classList.add('science-mode-active');
+                currentModeTag.textContent = "SCIENCE FAIR ASSISTANT";
+                document.getElementById('science-drawer').style.display = 'flex';
+            } else if (mode === 'dev') {
+                document.getElementById('dev-tab').classList.add('active-tab');
+                body.classList.add('dev-mode-active');
+                currentModeTag.textContent = "DEV TERMINAL v3.0";
+            } else if (mode === 'kids') {
+                document.getElementById('kids-tab').classList.add('active-tab');
+                body.classList.add('kids-mode-active');
+                currentModeTag.textContent = "KIDS CONFETTI MODE 🎈";
+            }
+        }
+
+        function closeAllDrawers() {
+            document.getElementById('history-drawer').style.display = 'none';
+            document.getElementById('learn-drawer').style.display = 'none';
+            document.getElementById('science-drawer').style.display = 'none';
+        }
+
+        function checkAnswer(ans, isCorrect) {
+            if (isCorrect) {
+                triggerAudioTap(880, "sine");
+                spawnVisualConfetti();
+                alert("Correct Answer! Great Job! 🎉");
+                closeAllDrawers();
+                switchMode('sci');
+            } else {
+                triggerAudioTap(220, "sawtooth");
+                alert("Oops! Try again. Remember Pemdas order!");
+            }
+        }
+
+        // Hardware Keyboard Listener Binding Controls
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') pressNum(e.key);
+            if (e.key === '.') pressNum(e.key);
+            if (['+', '-', '*', '/'].includes(e.key)) pressOp(e.key);
+            if (e.key === 'Enter' || e.key === '=') evaluateMathExpr();
+            if (e.key === 'Backspace') deleteLast();
+            if (e.key === 'Escape') clearAll();
         });
     </script>
 </body>
